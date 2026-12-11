@@ -2,7 +2,7 @@
 // Created by warnap on 15.07.2026.
 //
 
-#include "CameraRender.h"
+#include <client/CameraRender.h>
 
 CameraRender::CameraRender(std::vector<RayInfo>& arrOfSizeOfRays, sf::Vector2i sizeofWindow) : arrOfSizeOfRays_(arrOfSizeOfRays), sizeofWindow_(sizeofWindow){
     initLines();

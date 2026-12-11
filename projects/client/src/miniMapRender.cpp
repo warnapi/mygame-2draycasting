@@ -2,9 +2,9 @@
 // Created by warnap on 13.07.2026.
 //
 
-#include "miniMapRender.h"
+#include <client/miniMapRender.h>
 
-MiniMapRender::MiniMapRender(Map& map, std::vector<std::reference_wrapper<Player>> &arrayOfPlayers)
+MiniMapRender::MiniMapRender(Map& map, std::vector<std::reference_wrapper<player>> &arrayOfPlayers)
         :  arrayOfPlayers_(arrayOfPlayers), map_(map) {
     //инициализация всех игроков
     for (int j = 0; j < arrayOfPlayers.size(); ++j) {
@@ -15,7 +15,7 @@ MiniMapRender::MiniMapRender(Map& map, std::vector<std::reference_wrapper<Player
     renderMap();
 }
 
-void MiniMapRender::renderPlayer(std::reference_wrapper<Player> Player) {
+void MiniMapRender::renderPlayer(std::reference_wrapper<player> Player) {
     sf::Vector2f currentPosition = Player.get().getPosition();
     auto CircleOfPlayer = std::make_unique<sf::CircleShape>(coefficient/2);
     CircleOfPlayer->setFillColor(sf::Color::Cyan);
@@ -135,7 +135,7 @@ void MiniMapRender::calculatePlayers() {
 }
 
 void MiniMapRender::changeShapesOfPlayer(int index) {
-    Player& currentPlayer = arrayOfPlayers_.at(index);
+    player& currentPlayer = arrayOfPlayers_.at(index);
     sf::Vector2f currentPosition = currentPlayer.getPosition();
     sf::Vector2f centerOfPlayer = sf::Vector2f{PosOfMap.x + currentPosition.x*coefficient + coefficient/2,
                                                PosOfMap.y + currentPosition.y*coefficient + coefficient/2};

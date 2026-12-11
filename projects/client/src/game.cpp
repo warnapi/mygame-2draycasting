@@ -1,10 +1,10 @@
 //
 // Created by warnap on 13.06.2026.
 //
-#include "game.h"
+#include <client/game.h>
 
 
-Game::Game(std::vector<std::reference_wrapper<Player>>& arrayOfPlayers, sf::Vector2i sizeOfWindow) : map(), arrayOfPlayers_(arrayOfPlayers),
+Game::Game(std::vector<std::reference_wrapper<player>>& arrayOfPlayers, sf::Vector2i sizeOfWindow) : map(), arrayOfPlayers_(arrayOfPlayers),
                                                                           miniMapRender(map, arrayOfPlayers),
                                                                           cameraRender(miniMapRender.getArrOfSizeOfRays(), sizeOfWindow) {
 }

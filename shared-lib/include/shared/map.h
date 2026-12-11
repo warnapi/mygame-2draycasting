@@ -5,7 +5,7 @@
 #ifndef PERSON_GAMES_MAP_H
 #define PERSON_GAMES_MAP_H
 
-
+#include <vector>
 #include "game_const.h"
 
 class Map{

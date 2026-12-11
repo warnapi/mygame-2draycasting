@@ -2,7 +2,7 @@
 // Created by warnap on 12.06.2026.
 //
 
-#include "map.h"
+#include <shared/map.h>
 
 Map::Map() {
     for (int i = 0; i < height_of_map; i++) {

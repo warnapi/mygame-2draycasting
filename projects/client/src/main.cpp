@@ -1,12 +1,12 @@
 #include <SFML/Graphics.hpp>
-#include "game.h"
+#include <client/game.h>
 
 int main()
 {
-    std::vector<Player> playerStorage; // хранилище объектов
+    std::vector<player> playerStorage; // хранилище объектов
     playerStorage.emplace_back(sf::Vector2f{1,1}, 0);
 
-    std::vector<std::reference_wrapper<Player>> playersRefs;
+    std::vector<std::reference_wrapper<player>> playersRefs;
     for (auto& p : playerStorage) {
         playersRefs.push_back(std::ref(p));
     }

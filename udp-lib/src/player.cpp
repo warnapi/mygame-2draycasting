@@ -2,17 +2,17 @@
 // Created by warnap on 08.06.2026.
 //
 
-#include "player.h"
+#include <udp/player.h>
 #include "cmath"
 
-unsigned int Player::getId() const {
-    return ID;
+uint8_t player::getId() const {
+    return playerId;
 }
 
-Player::Player(sf::Vector2f position, unsigned int id) : position(position), ID(id), hickPoint(100) {}
+player::player(sf::Vector2f position, uint8_t id) : position(position), playerId(id), hickPoint(100) {}
 
 
-void Player::movePlayer(sf::Vector2f vectorOfVelocity, Map& map) {
+void player::movePlayer(sf::Vector2f vectorOfVelocity, Map& map) {
     if (vectorOfVelocity.x == 0 && vectorOfVelocity.y == 0)
         return;
     sf::Angle centerOfPOV = sf::Angle{angle + sf::degrees(90 - POV/2)};
@@ -34,7 +34,7 @@ void Player::movePlayer(sf::Vector2f vectorOfVelocity, Map& map) {
 }
 
 
-void Player::rotatePlayer(sf::Angle angle1) {
+void player::rotatePlayer(sf::Angle angle1) {
     if (angle1 == sf::Angle{sf::degrees(0)}) {
         return;
     }
@@ -43,11 +43,11 @@ void Player::rotatePlayer(sf::Angle angle1) {
 }
 
 
-sf::Angle Player::getAngle() const {
-    return this->angle;
+sf::Angle player::getAngle() const {
+    return angle;
 }
 
-sf::Vector2f Player::getPosition() const {
+sf::Vector2f player::getPosition() const {
     return position;
 }
 

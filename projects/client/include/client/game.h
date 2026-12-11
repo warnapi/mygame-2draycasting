@@ -6,15 +6,15 @@
 #define PERSON_GAMES_GAME_H
 
 #include <SFML/Graphics.hpp>
-#include "../general/map.h"
-#include "../general/player.h"
+#include <shared/map.h>
+#include <udp/player.h>
 #include "miniMapRender.h"
-#include "../general/game_const.h"
+#include <shared/game_const.h>
 #include "CameraRender.h"
 
 class Game {
 private:
-    std::vector<std::reference_wrapper<Player>>& arrayOfPlayers_;
+    std::vector<std::reference_wrapper<player>>& arrayOfPlayers_;
     Map map;
     MiniMapRender miniMapRender;
     CameraRender cameraRender;
@@ -22,7 +22,7 @@ public:
 
     void MovePlayer(sf::Vector2f vector, unsigned int idOfPlayer);
     void RotatePlayer(sf::Angle angle, unsigned int idOfPlayer);
-    Game(std::vector<std::reference_wrapper<Player>>& arrayOfPlayers, sf::Vector2i sizeOfWindow);
+    Game(std::vector<std::reference_wrapper<player>>& arrayOfPlayers, sf::Vector2i sizeOfWindow);
     void draw(sf::RenderWindow& window);
 };
 

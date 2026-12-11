@@ -6,10 +6,10 @@
 #define PERSON_GAMES_CAMERARENDER_H
 
 #include "SFML/Graphics.hpp"
-#include <vector>
-#include "../general/game_const.h"
-#include "../general/rayInfo.h"
-#include <cstdint>
+#include "../../../../../../../games/mingw64/ucrt64/include/c++/16.1.0/vector"
+#include <shared/game_const.h>
+#include <shared/rayInfo.h>
+#include "../../../../../../../games/mingw64/ucrt64/include/c++/16.1.0/cstdint"
 
 class CameraRender {
 private:
